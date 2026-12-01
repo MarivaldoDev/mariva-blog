@@ -161,6 +161,124 @@ function setupMarkdownImport(editor) {
     });
 }
 
+
+function setupImageUpload(editor) {
+    const uploadButton = document.querySelector("[data-upload-image]");
+    const fileInput = document.querySelector("[data-image-file]");
+    const status = document.querySelector("[data-image-upload-status]");
+
+    if (
+        !uploadButton
+        || !(fileInput instanceof HTMLInputElement)
+        || !(status instanceof HTMLElement)
+    ) {
+        return;
+    }
+
+    let savedSelection = null;
+
+    uploadButton.addEventListener("click", () => {
+        // Guarda a posição do cursor antes de abrir o seletor.
+        savedSelection = editor.state.selection.main;
+        fileInput.click();
+    });
+
+    fileInput.addEventListener("change", async () => {
+        const file = fileInput.files?.[0];
+
+        if (!file) {
+            savedSelection = null;
+            return;
+        }
+
+        const previousEditable = editor.contentDOM.getAttribute("contenteditable");
+
+        try {
+            if (!file.type.startsWith("image/")) {
+                throw new Error("Selecione um arquivo de imagem.");
+            }
+
+            const uploadUrl = window.MARKDOWN_IMAGE_UPLOAD_URL;
+
+            if (!uploadUrl) {
+                throw new Error("URL de upload não configurada.");
+            }
+
+            const csrfInput = document.querySelector(
+                'input[name="csrfmiddlewaretoken"]'
+            );
+
+            if (!csrfInput?.value) {
+                throw new Error("Token CSRF não encontrado.");
+            }
+
+            // Impede alterações no documento durante o upload.
+            editor.contentDOM.setAttribute("contenteditable", "false");
+
+            const formData = new FormData();
+            formData.append("image", file);
+
+            const response = await fetch(uploadUrl, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": csrfInput.value,
+                },
+                body: formData,
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.error || "Não foi possível enviar a imagem."
+                );
+            }
+
+            if (typeof data.url !== "string" || !data.url) {
+                throw new Error("O servidor não retornou a URL da imagem.");
+            }
+
+            // Insere a sintaxe Markdown na posição salva.
+            const markdown = `![Imagem](${data.url})`;
+            const from = savedSelection?.from ?? editor.state.selection.main.from;
+            const to = savedSelection?.to ?? editor.state.selection.main.to;
+
+            editor.dispatch({
+                changes: {
+                    from,
+                    to,
+                    insert: markdown,
+                },
+                selection: {
+                    anchor: from + markdown.length,
+                },
+            });
+
+            editor.focus();
+
+        } catch (error) {
+            status.textContent = error instanceof Error
+                ? error.message
+                : "Ocorreu um erro ao enviar a imagem.";
+
+        } finally {
+            // Restaura a edição do CodeMirror.
+            if (previousEditable === null) {
+                editor.contentDOM.removeAttribute("contenteditable");
+            } else {
+                editor.contentDOM.setAttribute(
+                    "contenteditable",
+                    previousEditable
+                );
+            }
+
+            fileInput.value = "";
+            savedSelection = null;
+        }
+    });
+}
+
+
 function initializeMarkdownEditor() {
     const textarea = document.querySelector(
         'textarea[name="content"]'
@@ -193,6 +311,7 @@ function initializeMarkdownEditor() {
 
     setupMarkdownPreview(textarea, editor);
     setupMarkdownImport(editor);
+    setupImageUpload(editor);
 
     textarea.dataset.codemirrorInitialized = "true";
     textarea.style.display = "none";

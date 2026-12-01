@@ -84,6 +84,19 @@
                         data-markdown-file
                         hidden
                     >
+
+                    <button type="button" class="markdown-mode" data-upload-image>
+                        Inserir imagem
+                    </button>
+
+                    <input
+                        type="file"
+                        accept="image/*"
+                        data-image-file
+                        hidden
+                    >
+
+                    <small data-image-upload-status role="status" aria-live="polite"></small>
                 </div>
                 <small data-markdown-upload-status role="status" aria-live="polite"></small>
 
@@ -148,5 +161,8 @@
 
     <script src="{% static 'blog/dist/create-post.js' %}" type="module"></script>
     <script src="{% static 'blog/dist/markdown-editor.js' %}" type="module"></script>
+    <script>
+        window.MARKDOWN_IMAGE_UPLOAD_URL = "{% url 'dashboard:upload_content_image' %}";
+    </script>
 {% endblock %}
 

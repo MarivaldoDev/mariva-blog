@@ -17,4 +17,9 @@ urlpatterns = [
     path("post/update/<slug:slug>/", post_views.update_post, name="update_post"),
     path("post/delete/<slug:slug>/", post_views.delete_post, name="delete_post"),
     path("post/preview/", post_views.preview_post, name="preview_post"),
+    path(
+        "post/upload-image/",
+        post_views.upload_content_image,
+        name="upload_content_image",
+    ),
 ]

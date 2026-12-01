@@ -1,12 +1,18 @@
+from pathlib import Path
+from uuid import uuid4
+
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
+from django.core.files.storage import default_storage
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods, require_POST
+from PIL import Image, UnidentifiedImageError
 
 from blog.models import Category, Post
+from blog.services.images import process_content_image, process_cover_image
 from blog.templatetags.markdown_filters import render_markdown
 
 from ..forms.post_forms import PostForm
@@ -54,7 +60,15 @@ def create_post(request):
     if request.method == "POST":
         form = PostForm(request.POST, request.FILES)
         if form.is_valid():
-            post = form.save()
+            post = form.save(commit=False)
+
+            if post.image:
+                processed_image = process_cover_image(post.image)
+                image_name = Path(post.image.name).stem + ".webp"
+                post.image.save(image_name, processed_image, save=False)
+            post.save()
+            form.save_m2m()
+
             messages.success(request, f'Post "{post.title}" criado com sucesso.')
             return redirect("dashboard:create_post")
     else:
@@ -81,12 +95,32 @@ def preview_post(request) -> JsonResponse:
 @staff_member_required
 def update_post(request, slug):
     post = get_object_or_404(Post, slug=slug)
+
     if request.method == "POST":
         form = PostForm(request.POST, request.FILES, instance=post)
+
         if form.is_valid():
-            form.save()
-            messages.success(request, f'Post "{post.title}" atualizado com sucesso.')
+            post = form.save(commit=False)
+
+            if "image" in request.FILES:
+                processed_image = process_cover_image(request.FILES["image"])
+                image_name = Path(request.FILES["image"].name).stem + ".webp"
+
+                post.image.save(
+                    image_name,
+                    processed_image,
+                    save=False,
+                )
+
+            post.save()
+            form.save_m2m()
+
+            messages.success(
+                request,
+                f'Post "{post.title}" atualizado com sucesso.',
+            )
             return redirect("dashboard:index")
+
     else:
         form = PostForm(instance=post)
 
@@ -109,3 +143,47 @@ def delete_post(request, slug):
     messages.success(request, f'Post "{post.title}" deletado com sucesso.')
 
     return redirect("dashboard:index")
+
+
+@staff_member_required
+@require_POST
+def upload_content_image(request):
+    uploaded_image = request.FILES.get("image")
+
+    if not uploaded_image:
+        return JsonResponse(
+            {"error": "Nenhuma imagem foi enviada."},
+            status=400,
+        )
+
+    try:
+        with Image.open(uploaded_image) as image:
+            if image.format not in {"JPEG", "PNG", "WEBP"}:
+                return JsonResponse(
+                    {"error": "Formato de imagem não suportado."},
+                    status=400,
+                )
+
+            image.verify()
+
+        uploaded_image.seek(0)
+
+        processed_image = process_content_image(uploaded_image)
+
+    except (
+        UnidentifiedImageError,
+        OSError,
+        Image.DecompressionBombError,
+    ):
+        return JsonResponse(
+            {"error": "O arquivo enviado não é uma imagem válida."},
+            status=400,
+        )
+
+    image_name = f"posts/content/{uuid4().hex}.webp"
+    saved_path = default_storage.save(image_name, processed_image)
+
+    return JsonResponse(
+        {"url": default_storage.url(saved_path)},
+        status=201,
+    )
