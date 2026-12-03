@@ -64,7 +64,10 @@ def create_post(request):
         if form.is_valid():
             post = form.save()
 
-            messages.success(request, f'Post "{post.title}" criado.')
+            messages.success(
+                request,
+                f'Post "{post.title}" criado com sucesso.',
+            )
             return redirect("dashboard:update_post", slug=post.slug)
     else:
         form = PostForm()
@@ -129,7 +132,7 @@ def upload_cover(request, slug):
     if not form.is_valid():
         image_errors = form.errors.get("image")
         error = (
-            image_errors.as_text()
+            str(image_errors[0])
             if image_errors
             else "Não foi possível enviar essa imagem."
         )

@@ -24,7 +24,11 @@ def create_category(request):
     if request.method == "POST":
         form = CategoryForm(request.POST)
         if form.is_valid():
-            form.save()
+            category = form.save()
+            messages.success(
+                request,
+                f'A categoria "{category.name}" foi criada com sucesso.',
+            )
             return redirect("dashboard:index")
     else:
         form = CategoryForm()

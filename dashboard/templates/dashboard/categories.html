@@ -16,11 +16,7 @@
         </a>
     </section>
 
-    {% if messages %}
-        {% for message in messages %}
-            <div class="dashboard-alert" role="status">{{ message }}</div>
-        {% endfor %}
-    {% endif %}
+    {% include "dashboard/_messages.html" %}
 
     <section class="dashboard-categories" aria-labelledby="categories-heading">
         <div class="section-heading">

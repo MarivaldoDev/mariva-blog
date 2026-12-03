@@ -34,7 +34,7 @@
     </span>
 
     {% if error %}
-        <span class="field-error" role="alert">{{ error }}</span>
+        <span class="field-error" role="alert">{{ error|striptags }}</span>
     {% endif %}
     <small>Opcional. JPG, PNG ou WebP.</small>
 </section>

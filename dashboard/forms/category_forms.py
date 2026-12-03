@@ -14,13 +14,8 @@ class CategoryForm(forms.ModelForm):
             "name": forms.TextInput(attrs={"class": "form-control"}),
         }
 
-    def clean(self):
-        cleaned_data = super().clean()
-        if not cleaned_data:
-            return {}
-
-        name = cleaned_data.get("name")
-        if name and Category.objects.filter(name=name).exists():
-            raise forms.ValidationError("A category with this name already exists.")
-
-        return cleaned_data
+    def clean_name(self) -> str:
+        name = self.cleaned_data["name"]
+        if Category.objects.filter(name=name).exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError("Já existe uma categoria com este nome.")
+        return name

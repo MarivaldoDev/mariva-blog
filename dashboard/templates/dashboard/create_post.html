@@ -16,11 +16,7 @@
         <a class="dashboard-secondary-button" href="{% url 'dashboard:index' %}">Voltar ao painel</a>
     </section>
 
-    {% if messages %}
-        {% for message in messages %}
-            <div class="dashboard-alert" role="status">{{ message }}</div>
-        {% endfor %}
-    {% endif %}
+    {% include "dashboard/_messages.html" %}
 
     {% if form.non_field_errors %}
         <div class="dashboard-alert dashboard-alert-error" role="alert">
@@ -42,7 +38,7 @@
                 <label for="{{ form.title.id_for_label }}">Título</label>
                 {{ form.title }}
                 {% if form.title.errors %}
-                    <span class="field-error">{{ form.title.errors|striptags }}</span>
+                    <span class="field-error" role="alert">{{ form.title.errors|striptags }}</span>
                 {% endif %}
             </div>
 
@@ -50,7 +46,7 @@
                 <label for="{{ form.category.id_for_label }}">Categoria</label>
                 {{ form.category }}
                 {% if form.category.errors %}
-                    <span class="field-error">{{ form.category.errors|striptags }}</span>
+                    <span class="field-error" role="alert">{{ form.category.errors|striptags }}</span>
                 {% endif %}
             </div>
 
@@ -106,10 +102,10 @@
                         <p class="markdown-preview-empty">A prévia aparecerá aqui enquanto você escreve.</p>
                     </aside>
                 </div>
-                <small>Escreva o texto em Markdown. Use # para títulos, ``` para blocos de código e - para listas.</small>
                 {% if form.content.errors %}
-                    <span class="field-error">{{ form.content.errors|striptags }}</span>
+                    <span class="field-error" role="alert">{{ form.content.errors|striptags }}</span>
                 {% endif %}
+                <small>Escreva o texto em Markdown. Use # para títulos, ``` para blocos de código e - para listas.</small>
             </div>
 
             <div class="form-actions">
@@ -134,7 +130,7 @@
                         {% endfor %}
                 </div>
                 {% if form.status.errors %}
-                <span class="field-error">{{ form.status.errors|striptags }}</span>
+                    <span class="field-error" role="alert">{{ form.status.errors|striptags }}</span>
                 {% endif %}
             </section>
         </aside>

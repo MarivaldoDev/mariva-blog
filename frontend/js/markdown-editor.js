@@ -83,7 +83,7 @@ function updateMarkdownPreview(content) {
             preview.innerHTML = data.html || '<p class="markdown-preview-empty">A prévia aparecerá aqui enquanto você escreve.</p>';
         })
         .catch((error) => {
-            preview.innerHTML = `<p class="markdown-preview-empty">${error.message}</p>`;
+            preview.innerHTML = `<p class="markdown-preview-empty markdown-preview-error">${error.message}</p>`;
         });
 }
 
@@ -111,6 +111,13 @@ function setupMarkdownPreview(textarea, editor) {
     textarea.form?.addEventListener("submit", () => {
         textarea.value = editor.state.doc.toString();
     });
+}
+
+function updateUploadStatus(status, message, state) {
+    status.textContent = message;
+    status.classList.remove("upload-feedback-success", "upload-feedback-error");
+    status.classList.add(`upload-feedback-${state}`);
+    status.setAttribute("role", state === "error" ? "alert" : "status");
 }
 
 function setupMarkdownImport(editor) {
@@ -150,11 +157,15 @@ function setupMarkdownImport(editor) {
 
             document.querySelector('[data-editor-mode="edit"]')?.click();
             editor.focus();
-            status.textContent = `Arquivo "${file.name}" importado.`;
+            updateUploadStatus(status, `Arquivo "${file.name}" importado.`, "success");
         } catch (error) {
-            status.textContent = error instanceof Error
-                ? error.message
-                : "Não foi possível ler o arquivo Markdown.";
+            updateUploadStatus(
+                status,
+                error instanceof Error
+                    ? error.message
+                    : "Não foi possível ler o arquivo Markdown.",
+                "error"
+            );
         } finally {
             fileInput.value = "";
         }
@@ -255,11 +266,16 @@ function setupImageUpload(editor) {
             });
 
             editor.focus();
+            updateUploadStatus(status, "Imagem inserida no conteúdo.", "success");
 
         } catch (error) {
-            status.textContent = error instanceof Error
-                ? error.message
-                : "Ocorreu um erro ao enviar a imagem.";
+            updateUploadStatus(
+                status,
+                error instanceof Error
+                    ? error.message
+                    : "Ocorreu um erro ao enviar a imagem.",
+                "error"
+            );
 
         } finally {
             // Restaura a edição do CodeMirror.

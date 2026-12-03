@@ -1,9 +1,14 @@
 from django.test import TestCase
 
+from media.models import Image
+
 from ..models import Category, Post
 
 
 class TestBase(TestCase):
+    def make_image(self, image: str, purpose: str, post: Post) -> Image:
+        return Image.objects.create(image=image, purpose=purpose, post=post)
+
     def make_category(self, name: str = "Django", slug: str | None = None) -> Category:
         return Category.objects.create(name=name, slug=slug)
 
@@ -13,7 +18,6 @@ class TestBase(TestCase):
         content: str = "Conteúdo do primeiro post",
         slug: str | None = None,
         category: Category | None = None,
-        image: str | None = None,
         status: Post.Status = Post.Status.DRAFT,
     ) -> Post:
 
@@ -24,6 +28,5 @@ class TestBase(TestCase):
             content=content,
             category=category,
             slug=slug,
-            image=image,
             status=status,
         )

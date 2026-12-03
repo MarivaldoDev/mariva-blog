@@ -29,7 +29,7 @@
             <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
             {{ form.title }}
             {% if form.title.errors %}
-                <span class="field-error">{{ form.title.errors|striptags }}</span>
+                <span class="field-error" role="alert">{{ form.title.errors|striptags }}</span>
             {% endif %}
         </div>
 
@@ -37,7 +37,7 @@
             <label for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
             {{ form.category }}
             {% if form.category.errors %}
-                <span class="field-error">{{ form.category.errors|striptags }}</span>
+                <span class="field-error" role="alert">{{ form.category.errors|striptags }}</span>
             {% endif %}
         </div>
 

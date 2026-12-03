@@ -32,10 +32,10 @@
         <div class="form-field">
             <label for="{{ form.name.id_for_label }}">Nome da categoria</label>
             {{ form.name }}
-            <small>Use um nome curto e fácil de identificar no blog.</small>
             {% if form.name.errors %}
-                <span class="field-error">{{ form.name.errors|striptags }}</span>
+                <span class="field-error" role="alert">{{ form.name.errors|striptags }}</span>
             {% endif %}
+            <small>Use um nome curto e fácil de identificar no blog.</small>
         </div>
 
         <div class="form-actions">

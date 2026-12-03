@@ -1,0 +1,11 @@
+{% if messages %}
+    {% for message in messages %}
+        <div
+            class="dashboard-alert dashboard-alert-{{ message.level_tag }}"
+            role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}"
+            aria-live="{% if message.level_tag == 'error' %}assertive{% else %}polite{% endif %}"
+        >
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
