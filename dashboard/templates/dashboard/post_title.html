@@ -1,0 +1,53 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}Novo post | Mariva Blog{% endblock %}
+
+{% block dashboard_content %}
+    <section class="dashboard-heading create-post-heading">
+        <div>
+            <p class="eyebrow">Nova publicação</p>
+            <h1>Comece seu post</h1>
+            <p class="dashboard-heading-description">
+                Informe o título e a categoria. O conteúdo e os demais detalhes ficam para a próxima etapa.
+            </p>
+        </div>
+        <a class="dashboard-secondary-button" href="{% url 'dashboard:index' %}">
+            Voltar ao painel
+        </a>
+    </section>
+
+    <form action="{% url 'dashboard:create_post' %}" class="create-post-form create-post-title-form" method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="dashboard-alert dashboard-alert-error" role="alert">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-field">
+            <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+            {{ form.title }}
+            {% if form.title.errors %}
+                <span class="field-error">{{ form.title.errors|striptags }}</span>
+            {% endif %}
+        </div>
+
+        <div class="form-field">
+            <label for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
+            {{ form.category }}
+            {% if form.category.errors %}
+                <span class="field-error">{{ form.category.errors|striptags }}</span>
+            {% endif %}
+        </div>
+
+        <div class="form-actions">
+            <a class="dashboard-secondary-button" href="{% url 'dashboard:index' %}">
+                Cancelar
+            </a>
+            <button class="dashboard-primary-button" type="submit">
+                Continuar
+            </button>
+        </div>
+    </form>
+{% endblock %}

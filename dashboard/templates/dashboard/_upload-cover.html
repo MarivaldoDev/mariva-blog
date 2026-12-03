@@ -1,0 +1,40 @@
+<section id="cover-panel" class="post-settings-card form-field">
+    <label for="cover-upload">Imagem de capa</label>
+
+    <label class="post-image-picker" for="cover-upload">
+        {% if post.cover and post.cover.image %}
+            <img
+                src="{{ post.cover.image.url }}"
+                alt="Capa de {{ post.title }}"
+                class="post-image-preview-image"
+            >
+        {% else %}
+            <span class="post-image-placeholder">
+                <span aria-hidden="true">＋</span>
+                Clique para escolher uma imagem
+            </span>
+        {% endif %}
+
+        <input
+            id="cover-upload"
+            type="file"
+            name="image"
+            accept="image/*"
+            hx-post="{% url 'dashboard:upload_cover' post.slug %}"
+            hx-trigger="change"
+            hx-encoding="multipart/form-data"
+            hx-target="#cover-panel"
+            hx-swap="outerHTML"
+            hx-indicator="#cover-spinner"
+        >
+    </label>
+
+    <span id="cover-spinner" class="htmx-indicator" role="status">
+        Enviando capa...
+    </span>
+
+    {% if error %}
+        <span class="field-error" role="alert">{{ error }}</span>
+    {% endif %}
+    <small>Opcional. JPG, PNG ou WebP.</small>
+</section>

@@ -120,36 +120,9 @@
             </div>
         </div>
 
-        <aside class="create-post-sidebar" aria-label="Configurações da publicação">
+        <aside class="create-post-sidebar" aria-label="Configurações da publicação">       
+            {% include "dashboard/_upload-cover.html" %}
 
-            <section class="post-settings-card form-field">
-                <label for="{{ cover_form.image.id_for_label }}">Imagem de capa</label>
-
-                <label class="post-image-picker" for="{{ cover_form.image.id_for_label }}">
-                    <span class="post-image-placeholder" data-image-placeholder>
-                        <span aria-hidden="true">＋</span>
-                        Escolha uma imagem
-                    </span>
-
-                    <img
-                        class="post-image-preview-image is-empty"
-                        data-image-preview
-                        src=""
-                        alt="Prévia da imagem de capa selecionada"
-                    >
-
-                    {{ cover_form.image }}
-                </label>
-
-                <small>Opcional. JPG, PNG ou WebP.</small>
-
-                {% if cover_form.image.errors %}
-                    <span class="field-error">
-                        {{ cover_form.image.errors|striptags }}
-                    </span>
-                {% endif %}
-            </section>
-            
             <section class="post-settings-card form-field status-fieldset">
                 <span class="form-field-label">Status</span>
                 <div class="status-options">

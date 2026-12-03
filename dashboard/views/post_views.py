@@ -1,11 +1,9 @@
-from pathlib import Path
 from uuid import uuid4
 
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.core.files.storage import default_storage
 from django.core.paginator import Paginator
-from django.db import transaction
 from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -13,7 +11,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 from PIL import Image, UnidentifiedImageError
 
 from blog.models import Category, Post
-from blog.services.images import process_content_image, process_cover_image
+from blog.services.images import process_content_image
 from blog.templatetags.markdown_filters import render_markdown
 from media.forms import ImageForm
 from media.models import Image as MyImage
@@ -62,36 +60,16 @@ def index(request):
 def create_post(request):
     if request.method == "POST":
         form = PostForm(request.POST)
-        cover_form = ImageForm(request.POST, request.FILES)
 
-        post_valid = form.is_valid()
-        cover_valid = cover_form.is_valid()
+        if form.is_valid():
+            post = form.save()
 
-        if post_valid and cover_valid:
-            with transaction.atomic():
-                post = form.save()
-
-                if cover_form.cleaned_data.get("image"):
-                    image = cover_form.save(commit=False)
-                    image.post = post
-                    image.purpose = MyImage.Purpose.COVER
-                    image.save()
-
-            messages.success(request, f'Post "{post.title}" criado com sucesso.')
-            return redirect("dashboard:create_post")
+            messages.success(request, f'Post "{post.title}" criado.')
+            return redirect("dashboard:update_post", slug=post.slug)
     else:
         form = PostForm()
-        cover_form = ImageForm()
 
-    return render(
-        request,
-        "dashboard/create_post.html",
-        {
-            "form": form,
-            "cover_form": cover_form,
-            "post_count": Post.objects.count(),
-        },
-    )
+    return render(request, "dashboard/post_title.html", {"form": form})
 
 
 @staff_member_required
@@ -110,20 +88,7 @@ def update_post(request, slug):
         form = PostForm(request.POST, request.FILES, instance=post)
 
         if form.is_valid():
-            post = form.save(commit=False)
-
-            if "image" in request.FILES:
-                processed_image = process_cover_image(request.FILES["image"])
-                image_name = Path(request.FILES["image"].name).stem + ".webp"
-
-                post.image.save(
-                    image_name,
-                    processed_image,
-                    save=False,
-                )
-
-            post.save()
-            form.save_m2m()
+            post = form.save()
 
             messages.success(
                 request,
@@ -153,6 +118,36 @@ def delete_post(request, slug):
     messages.success(request, f'Post "{post.title}" deletado com sucesso.')
 
     return redirect("dashboard:index")
+
+
+@staff_member_required
+@require_POST
+def upload_cover(request, slug):
+    post = get_object_or_404(Post, slug=slug)
+    form = ImageForm(request.POST, request.FILES)
+
+    if not form.is_valid():
+        image_errors = form.errors.get("image")
+        error = (
+            image_errors.as_text()
+            if image_errors
+            else "Não foi possível enviar essa imagem."
+        )
+        return render(
+            request,
+            "dashboard/_upload-cover.html",
+            {"post": post, "error": error},
+        )
+
+    cover = form.save(commit=False)
+    cover.post = post
+    cover.purpose = MyImage.Purpose.COVER
+    cover.save()
+
+    post.cover = cover
+    post.save(update_fields=["cover"])
+
+    return render(request, "dashboard/_upload-cover.html", {"post": post})
 
 
 @staff_member_required

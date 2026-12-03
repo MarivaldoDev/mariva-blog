@@ -27,14 +27,19 @@ class Post(models.Model):
         max_length=250,
         always_update=True,
     )  # type: ignore
-    content = models.TextField()
+    content = models.TextField(blank=True)
     category = models.ForeignKey(
         Category, on_delete=models.CASCADE, related_name="posts"
     )
+    cover = models.ForeignKey(
+        "media.Image",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="covering_posts",
+    )
     status = models.CharField(
-        max_length=20,
-        choices=Status.choices,
-        default=Status.DRAFT,
+        max_length=20, choices=Status.choices, default=Status.DRAFT, blank=True
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

@@ -5,6 +5,32 @@ from django import forms
 from blog.models import Post
 
 
+class PostStartForm(forms.ModelForm):
+    class Meta:
+        model = Post
+        fields: ClassVar[list[str]] = ["title", "category"]
+        labels: ClassVar[dict[str, str]] = {
+            "title": "Título do post",
+            "category": "Categoria",
+        }
+        widgets: ClassVar[dict[str, forms.Widget]] = {
+            "title": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                    "placeholder": "Digite o título do post",
+                    "autofocus": True,
+                }
+            ),
+            "category": forms.Select(attrs={"class": "form-control"}),
+        }
+
+    def clean_title(self) -> str:
+        title = self.cleaned_data["title"]
+        if Post.objects.filter(title=title).exists():
+            raise forms.ValidationError("Um post com este título já existe.")
+        return title
+
+
 class PostForm(forms.ModelForm):
     class Meta:
         model = Post

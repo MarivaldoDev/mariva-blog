@@ -196,6 +196,7 @@ a { color: inherit; text-decoration: none; }
 .dashboard-alert { background: #101827; border: 1px solid #263e63; color: #bdd4ff; margin: 10px 0 -8px; padding: 12px 14px; }
 .dashboard-alert-error { background: #241318; border-color: #5e2936; color: #f0a8b7; }
 .create-post-form { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr) 340px; margin: 18px 0 70px; }
+.create-post-title-form { grid-template-columns: minmax(0, 1fr); }
 .create-post-main { background: var(--dashboard-surface); border: 1px solid var(--dashboard-line); border-radius: 9px; min-width: 0; padding: 26px; }
 .create-post-sidebar { display: flex; flex-direction: column; gap: 16px; }
 .post-settings-card { background: #101722; border: 1px solid var(--dashboard-line); border-radius: 8px; margin-bottom: 0; padding: 16px; }
