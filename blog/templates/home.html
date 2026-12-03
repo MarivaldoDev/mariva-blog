@@ -15,6 +15,9 @@
                 <h2>Artigos mais recentes</h2>
                 <span>{{ last_posts|length }} publicação{{ last_posts|length|pluralize }}</span>
             </div>
+
+            {% comment %} MELHORAR MENSAGENS DE SUCESSO E ERRO {% endcomment %}
+
             {% if last_posts %}
                 <ol class="post-list">
                     {% for post in last_posts %}
@@ -22,8 +25,8 @@
                             <a class="post-link" href="{% url 'blog:post_detail' post.category.slug post.slug %}">
                                 <span class="post-index">{{ forloop.counter|stringformat:"02d" }}</span>
                                 <span class="post-info">
-                                    <strong>{{ post.title }}</strong>
-                                    <small>{{ post.category.name }} · {{ post.created_at|date:"d M Y" }}</small>
+                                    <strong>{{ post.title.capitalize }}</strong>
+                                    <small>{{ post.category.name.capitalize }} · {{ post.created_at|date:"d M Y" }}</small>
                                 </span>
                                 <span class="post-arrow" aria-hidden="true">↗</span>
                             </a>
@@ -41,7 +44,7 @@
                 <div class="category-list">
                     {% for category in categories %}
                         <div class="category-group">
-                            <strong>{{ category.name }}</strong>
+                            <strong>{{ category.name.capitalize }}</strong>
                             <span>{{ category.post_count }} artigo{{ category.post_count|pluralize }}</span>
                         </div>
                     {% endfor %}

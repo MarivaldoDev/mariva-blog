@@ -121,39 +121,47 @@
         </div>
 
         <aside class="create-post-sidebar" aria-label="Configurações da publicação">
+
             <section class="post-settings-card form-field">
-                <label for="{{ form.image.id_for_label }}">Imagem</label>
-                <label class="post-image-picker" for="{{ form.image.id_for_label }}">
-                    <span class="post-image-placeholder{% if post.image %} is-hidden{% endif %}" data-image-placeholder>
+                <label for="{{ cover_form.image.id_for_label }}">Imagem de capa</label>
+
+                <label class="post-image-picker" for="{{ cover_form.image.id_for_label }}">
+                    <span class="post-image-placeholder" data-image-placeholder>
                         <span aria-hidden="true">＋</span>
                         Escolha uma imagem
                     </span>
+
                     <img
-                        class="post-image-preview-image{% if not post.image %} is-empty{% endif %}"
+                        class="post-image-preview-image is-empty"
                         data-image-preview
-                        src="{% if post.image %}{{ post.image.url }}{% endif %}"
-                        alt="{% if post.image %}Imagem atual de {{ post.title }}{% else %}Prévia da imagem selecionada{% endif %}"
+                        src=""
+                        alt="Prévia da imagem de capa selecionada"
                     >
-                    {{ form.image }}
+
+                    {{ cover_form.image }}
                 </label>
+
                 <small>Opcional. JPG, PNG ou WebP.</small>
-                {% if form.image.errors %}
-                    <span class="field-error">{{ form.image.errors|striptags }}</span>
+
+                {% if cover_form.image.errors %}
+                    <span class="field-error">
+                        {{ cover_form.image.errors|striptags }}
+                    </span>
                 {% endif %}
             </section>
-
+            
             <section class="post-settings-card form-field status-fieldset">
                 <span class="form-field-label">Status</span>
                 <div class="status-options">
                     {% for radio in form.status %}
-                        <label class="status-option" for="{{ radio.id_for_label }}">
+                    <label class="status-option" for="{{ radio.id_for_label }}">
                             {{ radio.tag }}
                             <span>{{ radio.choice_label }}</span>
                         </label>
-                    {% endfor %}
+                        {% endfor %}
                 </div>
                 {% if form.status.errors %}
-                    <span class="field-error">{{ form.status.errors|striptags }}</span>
+                <span class="field-error">{{ form.status.errors|striptags }}</span>
                 {% endif %}
             </section>
         </aside>

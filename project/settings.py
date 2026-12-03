@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "debug_toolbar",
     "blog",
     "dashboard",
+    "media",
 ]
 
 MIDDLEWARE = [
@@ -97,6 +98,25 @@ DATABASES = {
     }
 }
 
+STORAGES = {
+    "default": {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "access_key": config("AWS_ACCESS_KEY_ID"),
+            "secret_key": config("AWS_SECRET_ACCESS_KEY"),
+            "bucket_name": config("AWS_STORAGE_BUCKET_NAME"),
+            "endpoint_url": config("AWS_S3_ENDPOINT_URL"),
+            "region_name": "us-east-1",
+            "addressing_style": "path",
+            "location": "media",
+            "querystring_auth": False,
+        },
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
+}
+
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
@@ -135,10 +155,6 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATICFILES_DIRS = (BASE_DIR / "base_static",)
 STATIC_ROOT = BASE_DIR / "staticfiles"
-
-
-MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
 
 
 # Email

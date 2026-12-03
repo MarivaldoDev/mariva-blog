@@ -5,6 +5,7 @@ from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.core.files.storage import default_storage
 from django.core.paginator import Paginator
+from django.db import transaction
 from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -14,6 +15,8 @@ from PIL import Image, UnidentifiedImageError
 from blog.models import Category, Post
 from blog.services.images import process_content_image, process_cover_image
 from blog.templatetags.markdown_filters import render_markdown
+from media.forms import ImageForm
+from media.models import Image as MyImage
 
 from ..forms.post_forms import PostForm
 
@@ -58,27 +61,34 @@ def index(request):
 @staff_member_required
 def create_post(request):
     if request.method == "POST":
-        form = PostForm(request.POST, request.FILES)
-        if form.is_valid():
-            post = form.save(commit=False)
+        form = PostForm(request.POST)
+        cover_form = ImageForm(request.POST, request.FILES)
 
-            if post.image:
-                processed_image = process_cover_image(post.image)
-                image_name = Path(post.image.name).stem + ".webp"
-                post.image.save(image_name, processed_image, save=False)
-            post.save()
-            form.save_m2m()
+        post_valid = form.is_valid()
+        cover_valid = cover_form.is_valid()
+
+        if post_valid and cover_valid:
+            with transaction.atomic():
+                post = form.save()
+
+                if cover_form.cleaned_data.get("image"):
+                    image = cover_form.save(commit=False)
+                    image.post = post
+                    image.purpose = MyImage.Purpose.COVER
+                    image.save()
 
             messages.success(request, f'Post "{post.title}" criado com sucesso.')
             return redirect("dashboard:create_post")
     else:
         form = PostForm()
+        cover_form = ImageForm()
 
     return render(
         request,
         "dashboard/create_post.html",
         {
             "form": form,
+            "cover_form": cover_form,
             "post_count": Post.objects.count(),
         },
     )

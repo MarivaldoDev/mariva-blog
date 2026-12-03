@@ -9,14 +9,12 @@ class PostForm(forms.ModelForm):
     class Meta:
         model = Post
         fields: ClassVar[list[str]] = [
-            "image",
             "title",
             "content",
             "category",
             "status",
         ]
         labels: ClassVar[dict[str, str]] = {
-            "image": "Imagem",
             "title": "Título",
             "content": "Conteúdo",
             "category": "Categoria",
@@ -24,9 +22,6 @@ class PostForm(forms.ModelForm):
         }
 
         widgets: ClassVar[dict[str, forms.Widget]] = {
-            "image": forms.FileInput(
-                attrs={"class": "form-control", "accept": "image/*"}
-            ),
             "title": forms.TextInput(
                 attrs={
                     "class": "form-control",
