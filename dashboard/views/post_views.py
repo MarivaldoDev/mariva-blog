@@ -1,9 +1,7 @@
 from pathlib import PurePosixPath
-from uuid import uuid4
 
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
-from django.core.files.storage import default_storage
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import JsonResponse
@@ -12,7 +10,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 from PIL import Image, UnidentifiedImageError
 
 from blog.models import Category, Post
-from blog.services.images import process_content_image, process_cover_variants
+from blog.services.images import process_content_variants, process_cover_variants
 from blog.templatetags.markdown_filters import render_markdown
 from media.forms import ImageForm
 from media.models import Image as MyImage
@@ -166,7 +164,8 @@ def upload_cover(request, slug):
 
 @staff_member_required
 @require_POST
-def upload_content_image(request):
+def upload_content_image(request, post_id: int):
+    post = get_object_or_404(Post, pk=post_id)
     uploaded_image = request.FILES.get("image")
 
     if not uploaded_image:
@@ -186,8 +185,8 @@ def upload_content_image(request):
             image.verify()
 
         uploaded_image.seek(0)
-
-        processed_image = process_content_image(uploaded_image)
+        variants = process_content_variants(uploaded_image)
+        uploaded_image.seek(0)
 
     except (
         UnidentifiedImageError,
@@ -199,10 +198,28 @@ def upload_content_image(request):
             status=400,
         )
 
-    image_name = f"posts/content/{uuid4().hex}.webp"
-    saved_path = default_storage.save(image_name, processed_image)
+    content_image = MyImage(
+        image=uploaded_image,
+        purpose=MyImage.Purpose.CONTENT,
+        post=post,
+    )
+    content_image.save()
+
+    storage = content_image.image.storage
+    directory = PurePosixPath(content_image.image.name).parent / "variants"
+    variant_urls = {}
+
+    for name, variant in variants.items():
+        saved_name = storage.save(
+            str(directory / f"{name}.webp"),
+            variant,
+        )
+        variant_urls[name] = storage.url(saved_name)
 
     return JsonResponse(
-        {"url": default_storage.url(saved_path)},
+        {
+            "uuid": str(content_image.uuid),
+            "url": variant_urls["processed"],
+        },
         status=201,
     )

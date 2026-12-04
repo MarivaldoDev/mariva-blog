@@ -9,6 +9,11 @@ COVER_SIZES = (
     (1200, 675),
 )
 
+CONTENT_VARIANTS = (
+    ("processed", 1600, 75),
+    ("zoom", 2400, 95),
+)
+
 
 def process_cover_variants(image_file) -> dict[int, ContentFile]:
     variants = {}
@@ -36,27 +41,30 @@ def process_cover_variants(image_file) -> dict[int, ContentFile]:
     return variants
 
 
-def process_cover_image(image_file) -> ContentFile:
-    return process_cover_variants(image_file)[1200]
+def process_content_variants(image_file) -> dict[str, ContentFile]:
+    variants = {}
 
+    with Image.open(image_file) as source:
+        image = ImageOps.exif_transpose(source)
 
-def process_content_image(image_file):
-    image = Image.open(image_file)
+        if image.mode not in ("RGB", "RGBA"):
+            image = image.convert("RGBA" if "transparency" in image.info else "RGB")
 
-    image = ImageOps.exif_transpose(image)
+        for name, max_width, quality in CONTENT_VARIANTS:
+            if image.width > max_width:
+                height = round(image.height * max_width / image.width)
+                resized = image.resize(
+                    (max_width, height),
+                    Image.Resampling.LANCZOS,
+                )
+            else:
+                resized = image.copy()
 
-    if image.mode not in ("RGB", "RGBA"):
-        image = image.convert("RGBA" if "transparency" in image.info else "RGB")
+            output = BytesIO()
+            resized.save(output, format="WEBP", quality=quality)
+            variants[name] = ContentFile(
+                output.getvalue(),
+                name=f"{name}.webp",
+            )
 
-    if image.width > 1200:
-        new_height = round(image.height * 1200 / image.width)
-        image = image.resize(
-            (1200, new_height),
-            Image.Resampling.LANCZOS,
-        )
-
-    output = BytesIO()
-    image.save(output, format="WEBP", quality=85)
-    output.seek(0)
-
-    return ContentFile(output.getvalue())
+    return variants

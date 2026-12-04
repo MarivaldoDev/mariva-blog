@@ -21,7 +21,7 @@ urlpatterns = [
         "post/<slug:slug>/upload-cover/", post_views.upload_cover, name="upload_cover"
     ),
     path(
-        "post/upload-image/",
+        "post/<int:post_id>/upload-image/",
         post_views.upload_content_image,
         name="upload_content_image",
     ),

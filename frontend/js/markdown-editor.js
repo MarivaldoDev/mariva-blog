@@ -245,12 +245,12 @@ function setupImageUpload(editor) {
                 );
             }
 
-            if (typeof data.url !== "string" || !data.url) {
+            if (typeof data.uuid !== "string" || !data.uuid) {
                 throw new Error("O servidor não retornou a URL da imagem.");
             }
 
             // Insere a sintaxe Markdown na posição salva.
-            const markdown = `![Imagem](${data.url})`;
+            const markdown = `![Imagem](image:${data.uuid})`;
             const from = savedSelection?.from ?? editor.state.selection.main.from;
             const to = savedSelection?.to ?? editor.state.selection.main.to;
 

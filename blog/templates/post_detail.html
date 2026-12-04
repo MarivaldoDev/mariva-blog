@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load markdown_filters %}
+{% load static %}
 
 {% block title %}{{ post.title }} — Mariva Blog{% endblock %}
 
@@ -15,6 +16,21 @@
     </header>
 
     <div class="article-layout">
+        <dialog
+            class="image-zoom-dialog"
+            data-image-zoom-dialog
+            aria-label="Imagem ampliada"
+        >
+            <button
+                type="button"
+                class="image-zoom-close"
+                data-image-zoom-close
+                aria-label="Fechar imagem"
+            >
+                X
+            </button>
+            <img data-image-zoom-target alt="">
+        </dialog>
         <article class="post-content">
             {{ post.content|render_markdown }}
         </article>
@@ -26,4 +42,5 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
+    <script src="{% static 'blog/dist/image-zoom.js' %}" type="module"></script>
 {% endblock %}

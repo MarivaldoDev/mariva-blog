@@ -76,3 +76,20 @@ class Image(models.Model):
                 entries.append(f"{url} {width}w")
 
         return ", ".join(entries)
+
+    def content_variant_url(self, kind: str) -> str | None:
+        if (
+            not self.image
+            or self.purpose != self.Purpose.CONTENT
+            or kind not in {"processed", "zoom"}
+        ):
+            return None
+
+        image_path = PurePosixPath(self.image.name)
+        name = str(image_path.parent / "variants" / f"{kind}.webp")
+        storage = self.image.storage
+
+        if not storage.exists(name):
+            return None
+
+        return storage.url(name)

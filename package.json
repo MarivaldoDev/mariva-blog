@@ -5,8 +5,8 @@
   "private": true,
   "scripts": {
     "typecheck": "bun check",
-    "build": "bun build ./frontend/js/markdown-editor.js --outdir ./blog/static/blog/dist",
-    "watch": "bun build ./frontend/js/markdown-editor.js --outdir ./blog/static/blog/dist --watch"
+    "build": "bun build ./frontend/js/markdown-editor.js ./frontend/js/image-zoom.js --outdir ./blog/static/blog/dist",
+    "watch": "bun build ./frontend/js/markdown-editor.js ./frontend/js/image-zoom.js --outdir ./blog/static/blog/dist --watch"
   },
   "devDependencies": {
     "@types/bun": "latest"
