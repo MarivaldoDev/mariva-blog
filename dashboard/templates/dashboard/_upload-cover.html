@@ -4,8 +4,12 @@
     <label class="post-image-picker" for="cover-upload">
         {% if post.cover and post.cover.image %}
             <img
-                src="{{ post.cover.image.url }}"
+                src="{{ post.cover.cover_small_url }}"
                 alt="Capa de {{ post.title }}"
+                {% if post.cover.cover_srcset %}
+                    srcset="{{ post.cover.cover_srcset }}"
+                    sizes="(min-width: 761px) 306px, (min-width: 521px) 50vw, calc(100vw - 40px)"
+                {% endif %}
                 class="post-image-preview-image"
             >
         {% else %}

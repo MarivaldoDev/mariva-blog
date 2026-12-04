@@ -1,4 +1,4 @@
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from uuid import uuid4
 
 from django.db import models
@@ -6,9 +6,10 @@ from django.db import models
 
 def upload_path(instance, filename):
     extension = Path(filename).suffix.lower()
-    owner = instance.post.slug
-
-    return f"posts/{owner}/{instance.uuid}/original{extension}"
+    return (
+        f"posts/{instance.post_id}/{instance.purpose}/"
+        f"{instance.uuid}/original{extension}"
+    )
 
 
 class Image(models.Model):
@@ -43,3 +44,35 @@ class Image(models.Model):
 
     def __str__(self) -> str:
         return self.purpose
+
+    COVER_VARIANT_WIDTHS = (480, 800, 1200)
+
+    def cover_variant_url(self, width: int) -> str | None:
+        if not self.image or width not in self.COVER_VARIANT_WIDTHS:
+            return None
+
+        image_path = PurePosixPath(self.image.name)
+        name = str(image_path.parent / "variants" / f"cover-{width}.webp")
+        storage = self.image.storage
+
+        if not storage.exists(name):
+            return None
+
+        return storage.url(name)
+
+    @property
+    def cover_small_url(self) -> str | None:
+        if not self.image:
+            return None
+        return self.cover_variant_url(480) or self.image.url
+
+    @property
+    def cover_srcset(self) -> str:
+        entries = []
+
+        for width in self.COVER_VARIANT_WIDTHS:
+            url = self.cover_variant_url(width)
+            if url:
+                entries.append(f"{url} {width}w")
+
+        return ", ".join(entries)

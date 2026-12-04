@@ -1,3 +1,4 @@
+from pathlib import PurePosixPath
 from uuid import uuid4
 
 from django.contrib import messages
@@ -11,7 +12,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 from PIL import Image, UnidentifiedImageError
 
 from blog.models import Category, Post
-from blog.services.images import process_content_image
+from blog.services.images import process_content_image, process_cover_variants
 from blog.templatetags.markdown_filters import render_markdown
 from media.forms import ImageForm
 from media.models import Image as MyImage
@@ -146,6 +147,16 @@ def upload_cover(request, slug):
     cover.post = post
     cover.purpose = MyImage.Purpose.COVER
     cover.save()
+
+    with cover.image.open("rb") as original:
+        variants = process_cover_variants(original)
+
+    storage = cover.image.storage
+    directory = PurePosixPath(cover.image.name).parent / "variants"
+
+    for width, variant in variants.items():
+        name = directory / f"cover-{width}.webp"
+        storage.save(str(name), variant)
 
     post.cover = cover
     post.save(update_fields=["cover"])
