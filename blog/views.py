@@ -1,5 +1,6 @@
+from django.core.signing import BadSignature, SignatureExpired, TimestampSigner
 from django.db.models import Count, Q
-from django.http import HttpRequest, HttpResponse
+from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, render
 
 from .models import Category, Post
@@ -37,4 +38,18 @@ def post_detail(
         slug=post_slug,
         category__slug=category_slug,
     )
+
+    if post.status == "draft":
+        token = request.GET.get("preview")
+        if not token:
+            raise Http404("Post não encontrado.")
+
+        signer = TimestampSigner(salt="preview-draft")
+        try:
+            post_id_assinado = signer.unsign(token, max_age=3600)
+            if str(post.pk) != post_id_assinado:
+                raise Http404("Link inválido.")
+        except (SignatureExpired, BadSignature) as exc:
+            raise Http404("Link de visualização expirado ou inválido.") from exc
+
     return render(request, "post_detail.html", {"post": post})

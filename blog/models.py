@@ -1,5 +1,7 @@
 from autoslug import AutoSlugField
+from django.core.signing import TimestampSigner
 from django.db import models
+from django.urls import reverse
 
 
 class Category(models.Model):
@@ -46,3 +48,14 @@ class Post(models.Model):
 
     def __str__(self):
         return self.title
+
+    def get_absolute_url(self):
+        return reverse(
+            "blog:post_detail",
+            kwargs={"category_slug": self.category.slug, "post_slug": self.slug},
+        )
+
+    def get_preview_url(self):
+        signer = TimestampSigner(salt="preview-draft")
+        token = signer.sign(str(self.pk))
+        return f"{self.get_absolute_url()}?preview={token}"

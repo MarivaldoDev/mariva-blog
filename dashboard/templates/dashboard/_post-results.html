@@ -29,6 +29,17 @@
                     </span>
                     <time datetime="{{ post.updated_at|date:'c' }}">{{ post.updated_at|timesince }} atrás</time>
                     <div class="dashboard-post-actions">
+                        {% if post.status == "draft" %}
+                            <button
+                                type="button"
+                                class="dashboard-action-button dashboard-action-copy"
+                                data-copy-preview-link="{{ request.scheme }}://{{ request.get_host }}{{ post.get_preview_url }}"
+                                aria-label="Copiar link de compartilhamento de {{ post.title }}"
+                                title="Copiar link de compartilhamento"
+                            >
+                                <!-- Ícone SVG de copiar, seguindo o padrão dos outros botões -->
+                            </button>
+                        {% endif %}
                         <a
                             class="dashboard-action-button dashboard-action-edit"
                             href="{% url 'dashboard:update_post' post.slug %}"
