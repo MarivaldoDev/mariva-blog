@@ -32,12 +32,17 @@
                         {% if post.status == "draft" %}
                             <button
                                 type="button"
-                                class="dashboard-action-button dashboard-action-copy"
-                                data-copy-preview-link="{{ request.scheme }}://{{ request.get_host }}{{ post.get_preview_url }}"
-                                aria-label="Copiar link de compartilhamento de {{ post.title }}"
-                                title="Copiar link de compartilhamento"
+                                class="dashboard-action-button dashboard-action-share"
+                                data-share-preview-link="{{ request.scheme }}://{{ request.get_host }}{{ post.get_preview_url }}"
+                                aria-label="Compartilhar link de prévia de {{ post.title }}"
+                                title="Compartilhar link"
                             >
-                                <!-- Ícone SVG de copiar, seguindo o padrão dos outros botões -->
+                                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+                                    <path d="M8.6 11.2l6.8-3.9m-6.8 5.5l6.8 3.9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+                                    <circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                    <circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                    <circle cx="18" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                                </svg>
                             </button>
                         {% endif %}
                         <a
@@ -131,4 +136,33 @@
             {% endif %}
         </nav>
     {% endif %}
+
+    <dialog class="dashboard-share-dialog" id="dashboard-share-dialog" aria-labelledby="dashboard-share-title">
+        <form method="dialog" class="dashboard-share-dialog-form">
+            <div class="dashboard-share-dialog-header">
+                <span class="dashboard-share-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18">
+                        <path d="M8.6 11.2l6.8-3.9m-6.8 5.5l6.8 3.9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+                        <circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <circle cx="18" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                </span>
+                <div>
+                    <p class="eyebrow">Link de prévia</p>
+                    <h2 id="dashboard-share-title">Compartilhar rascunho</h2>
+                </div>
+            </div>
+
+            <p class="dashboard-share-description">Copie e compartilhe o link para visualizar este rascunho.</p>
+            <label class="dashboard-share-link-label" for="dashboard-share-link">Link de compartilhamento</label>
+            <input id="dashboard-share-link" class="dashboard-share-link-input" type="url" readonly>
+            <p class="dashboard-share-status" data-share-status role="status" aria-live="polite"></p>
+
+            <div class="form-actions dashboard-share-actions">
+                <button class="dashboard-secondary-button" value="close" type="submit">Fechar</button>
+                <button class="dashboard-primary-button" data-copy-share-link type="button">Copiar link</button>
+            </div>
+        </form>
+    </dialog>
 </section>

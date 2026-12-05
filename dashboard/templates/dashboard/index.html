@@ -18,9 +18,9 @@
 
     <section class="dashboard-stats" aria-label="Resumo do blog">
         <article class="stat-card">
-            <span class="stat-label">Publicações</span>
+            <span class="stat-label">Posts totais</span>
             <strong>{{ post_count }}</strong>
-            <small>Posts publicados</small>
+            <small>Publicados e rascunhos</small>
         </article>
         <article class="stat-card">
             <span class="stat-label">Categorias</span>
@@ -28,9 +28,9 @@
             <small>Temas disponíveis</small>
         </article>
         <article class="stat-card stat-card-accent">
-            <span class="stat-label">Status</span>
-            <strong>Ativo</strong>
-            <small>Dashboard online</small>
+            <span class="stat-label">Publicados</span>
+            <strong>{{ published_post_count }}</strong>
+            <small>Posts publicados</small>
         </article>
     </section>
 

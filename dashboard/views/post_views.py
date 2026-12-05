@@ -3,7 +3,7 @@ from pathlib import PurePosixPath
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods, require_POST
@@ -38,13 +38,18 @@ def index(request):
 
     paginator = Paginator(posts, 6)
     page_obj = paginator.get_page(request.GET.get("page"))
+    post_counts = Post.objects.aggregate(
+        total=Count("pk"),
+        published=Count("pk", filter=Q(status=Post.Status.PUBLISHED)),
+    )
 
     context = {
         "posts": page_obj.object_list,
-        "post_count": Post.objects.count(),
+        "post_count": post_counts["total"],
+        "published_post_count": post_counts["published"],
         "category_count": Category.objects.count(),
         "search_query": search_query,
-        "displayed_post_count": posts.count(),
+        "displayed_post_count": page_obj.paginator.count,
         "page_obj": page_obj,
         "status": status,
     }
