@@ -30,11 +30,11 @@ SECRET_KEY = config("SECRET_KEY")
 DEBUG = True
 ALLOWED_HOSTS = [
     "*",
-    "https://dd19-2804-3670-e036-d901-9c5a-5f6f-e731-7b07.ngrok-free.app",
+    "https://f9bc-2804-3670-e036-d901-9c5a-5f6f-e731-7b07.ngrok-free.app/",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://dd19-2804-3670-e036-d901-9c5a-5f6f-e731-7b07.ngrok-free.app"
+    "https://f9bc-2804-3670-e036-d901-9c5a-5f6f-e731-7b07.ngrok-free.app/"
 ]
 
 

@@ -3,6 +3,7 @@
 {% load static %}
 
 {% block title %}{{ post.title }} — Mariva Blog{% endblock %}
+{% block body_class %}article-page{% endblock %}
 
 {% block extra_head %}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/github-dark.min.css">
@@ -13,6 +14,17 @@
         <span class="eyebrow">{{ post.category }}</span>
         <h1>{{ post.title }}</h1>
         <div class="article-meta">Publicado em {{ post.created_at|date:"d \d\e F \d\e Y" }} · atualizado em {{ post.updated_at|date:"d M Y" }}</div>
+        {% if cover_url %}
+            <figure class="article-cover">
+                <img
+                    src="{{ cover_url }}"
+                    {% if cover_srcset %}srcset="{{ cover_srcset }}"{% endif %}
+                    sizes="(max-width: 760px) 100vw, 900px"
+                    alt="{{ post.title }}"
+                    fetchpriority="high"
+                >
+            </figure>
+        {% endif %}
     </header>
 
     <div class="article-layout">
@@ -31,16 +43,24 @@
             </button>
             <img data-image-zoom-target alt="">
         </dialog>
-        <article class="post-content">
+        <article class="post-content" id="post-content">
             {{ post.content|render_markdown }}
         </article>
         <aside class="article-aside">
+            <div class="article-timeline">
+                <p class="timeline-title">Neste artigo</p>
+                <nav aria-label="Seções deste artigo">
+                    <ol class="timeline-list" data-timeline-list></ol>
+                </nav>
+                <p class="timeline-empty" data-timeline-empty hidden>Este artigo ainda não tem seções.</p>
+            </div>
             <a class="back-link" href="{% url 'blog:home' %}">← Todos os artigos</a>
-            <p>Uma leitura do Mariva Blog sobre tecnologia, produto e as ideias por trás do código.</p>
         </aside>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
     <script src="{% static 'blog/dist/image-zoom.js' %}" type="module"></script>
+    <script src="{% static 'blog/dist/post-timeline.js' %}" type="module"></script>
+    <script src="{% static 'blog/dist/post-code-copy.js' %}" type="module"></script>
 {% endblock %}

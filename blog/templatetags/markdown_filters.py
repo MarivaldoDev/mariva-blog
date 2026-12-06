@@ -4,7 +4,9 @@ from xml.etree import ElementTree
 import markdown
 import nh3
 from django import template
+from django.utils.html import strip_tags
 from django.utils.safestring import mark_safe
+from django.utils.text import Truncator
 from markdown.extensions import Extension
 from markdown.treeprocessors import Treeprocessor
 
@@ -151,3 +153,14 @@ def render_markdown(text: str) -> str:
     )
 
     return mark_safe(sanitized)
+
+
+@register.filter
+def markdown_excerpt(text: str) -> str:
+    rendered = markdown.markdown(
+        text,
+        extensions=["fenced_code", "tables", "extra"],
+    )
+    plain_text = " ".join(strip_tags(rendered).split())
+
+    return Truncator(plain_text).words(32, truncate="…")

@@ -1,59 +1,61 @@
 {% extends "base.html" %}
 
 {% block title %}Mariva Blog — Tecnologia em português{% endblock %}
+{% block body_class %}blog-home-page{% endblock %}
 
 {% block content %}
-    <section class="intro">
-        <p class="eyebrow">Tecnologia em português</p>
-        <h1>Aprenda, construa e compartilhe.</h1>
-        <p>Artigos práticos sobre desenvolvimento, inteligência artificial, dados, ferramentas e tudo que ajuda a transformar ideias em produtos.</p>
-    </section>
+    {% comment %} <section class="home-intro">
+        <p class="eyebrow">Mariva Blog · Tecnologia em português</p>
+        <h1>Ideias e aprendizados para quem constrói.</h1>
+        <p>Desenvolvimento, ferramentas e experiências práticas para transformar ideias em projetos.</p>
+    </section> {% endcomment %}
 
-    <div class="content-grid">
-        <section class="posts-section" id="artigos">
-            <div class="section-heading">
-                <h2>Artigos mais recentes</h2>
-                <span>{{ last_posts|length }} publicação{{ last_posts|length|pluralize }}</span>
-            </div>
-
-            {% comment %} MELHORAR MENSAGENS DE SUCESSO E ERRO {% endcomment %}
-
-            {% if last_posts %}
-                <ol class="post-list">
-                    {% for post in last_posts %}
-                        <li>
-                            <a class="post-link" href="{% url 'blog:post_detail' post.category.slug post.slug %}">
-                                <span class="post-index">{{ forloop.counter|stringformat:"02d" }}</span>
-                                <span class="post-info">
-                                    <strong>{{ post.title.capitalize }}</strong>
-                                    <small>{{ post.category.name.capitalize }} · {{ post.created_at|date:"d M Y" }}</small>
-                                </span>
-                                <span class="post-arrow" aria-hidden="true">↗</span>
-                            </a>
-                        </li>
-                    {% endfor %}
-                </ol>
-            {% else %}
-                <div class="empty-state">Novos artigos estão a caminho. Volte em breve.</div>
-            {% endif %}
-        </section>
-
-        <aside class="category-sidebar" id="categorias">
-            <h2>Explorar por tema</h2>
-            {% if categories %}
-                <div class="category-list">
-                    {% for category in categories %}
-                        <div class="category-group">
-                            <strong>{{ category.name.capitalize }}</strong>
-                            <span>{{ category.post_count }} artigo{{ category.post_count|pluralize }}</span>
-                        </div>
-                    {% endfor %}
+    <section class="home-posts" id="artigos" aria-labelledby="home-posts-title">
+        <form
+            class="home-post-filters"
+            method="get"
+            action="{% url 'blog:home' %}"
+            role="search"
+            hx-get="{% url 'blog:home' %}"
+            hx-trigger="input changed delay:300ms, change from:select"
+            hx-target="#home-post-results"
+            hx-swap="innerHTML"
+            hx-push-url="true"
+        >
+            <div class="home-filter-control" id="categorias">
+                <label for="home-search">Buscar artigos</label>
+                <div class="home-search-field">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+                        <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+                    </svg>
+                    <input
+                        id="home-search"
+                        name="q"
+                        type="search"
+                        value="{{ search_query }}"
+                        placeholder="Buscar por título ou categoria"
+                        autocomplete="off"
+                    >
                 </div>
-            {% else %}
-                <p class="muted">As categorias aparecerão aqui conforme o blog crescer.</p>
-            {% endif %}
-        </aside>
-    </div>
+            </div>
+            <div class="home-filter-control">
+                <label for="home-category">Categoria</label>
+                <select id="home-category" name="category">
+                    <option value="">Todas as categorias</option>
+                    {% for category in categories %}
+                        <option value="{{ category.slug }}"{% if selected_category == category.slug %} selected{% endif %}>
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+
+        <div id="home-post-results">
+            {% include "home/_post-results.html" %}
+        </div>
+    </section>
 
     <section class="about-strip" id="sobre">
         <h2>Um blog para quem<br>faz tecnologia.</h2>
