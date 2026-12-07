@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Acesso negado — Mariva Blog{% endblock %}
+{% block body_class %}error-page error-page-403{% endblock %}
+
+{% block content %}
+    <section class="error-state" aria-labelledby="error-title">
+        <div class="error-code" aria-hidden="true">403</div>
+        <div class="error-copy">
+            <p class="eyebrow">Acesso restrito</p>
+            <h1 id="error-title">Você não pode entrar aqui.</h1>
+            <p>Esta área exige uma permissão que sua conta não possui. Se isso parece um engano, volte para o início e tente novamente.</p>
+            <a class="error-action" href="{% url 'blog:home' %}">Voltar para o início <span aria-hidden="true">→</span></a>
+        </div>
+    </section>
+{% endblock %}

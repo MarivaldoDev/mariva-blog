@@ -4,7 +4,7 @@
     border: 1px solid #30363d;
     border-radius: 8px;
     overflow: hidden;
-    background: #282c34;
+    background: #20242c;
 }
 
 /* Área principal do editor */
@@ -12,7 +12,7 @@
     min-height: 600px;
     font-family: "JetBrains Mono", monospace;
     font-size: 14px;
-    background: #282c34;
+    background: #20242c;
     color: #abb2bf;
 }
 
@@ -30,14 +30,14 @@
 .markdown-editor .cm-content {
     line-height: 1.8;
     padding: 16px 0;
-    caret-color: #528bff;
+    caret-color: #60a5fa;
 }
 
 /* Gutter: numeração das linhas */
 .markdown-editor .cm-gutters {
-    background: #21252b !important;
-    color: #636d83 !important;
-    border-right: 1px solid #30363d !important;
+    background: #191d24 !important;
+    color: #7f8a9e !important;
+    border-right: 1px solid #303945 !important;
 }
 
 .markdown-editor .cm-lineNumbers .cm-gutterElement {
@@ -47,26 +47,31 @@
 
 /* Linha atual */
 .markdown-editor .cm-activeLine {
-    background: #2c313a !important;
+    background: #262c35 !important;
 }
 
 .markdown-editor .cm-activeLineGutter {
-    background: #2c313a !important;
-    color: #abb2bf !important;
+    background: #262c35 !important;
+    color: #c9d1d9 !important;
 }
 
 /* Seleção de texto */
 .markdown-editor .cm-selectionBackground {
-    background: #3e4451 !important;
+    background: #24589a !important;
 }
 
 .markdown-editor .cm-focused .cm-selectionBackground {
-    background: #3e4451 !important;
+    background: #24589a !important;
+}
+
+.markdown-editor .cm-content ::selection {
+    background: #3974c6;
+    color: #fff;
 }
 
 /* Cursor */
 .markdown-editor .cm-cursor {
-    border-left-color: #528bff !important;
+    border-left-color: #60a5fa !important;
 }
 
 /* Barra de rolagem */
@@ -76,10 +81,10 @@
 }
 
 .markdown-editor .cm-scroller::-webkit-scrollbar-thumb {
-    background: #454c59;
+    background: #3b4656;
     border-radius: 6px;
 }
 
 .markdown-editor .cm-scroller::-webkit-scrollbar-track {
-    background: #21252b;
+    background: #191d24;
 }

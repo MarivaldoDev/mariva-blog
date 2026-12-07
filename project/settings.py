@@ -27,14 +27,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = config("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 ALLOWED_HOSTS = [
-    "*",
-    "https://dd19-2804-3670-e036-d901-9c5a-5f6f-e731-7b07.ngrok-free.app",
+    "127.0.0.1",
+    "https://f9bc-2804-3670-e036-d901-9c5a-5f6f-e731-7b07.ngrok-free.app/",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://dd19-2804-3670-e036-d901-9c5a-5f6f-e731-7b07.ngrok-free.app"
+    "https://f9bc-2804-3670-e036-d901-9c5a-5f6f-e731-7b07.ngrok-free.app/"
 ]
 
 

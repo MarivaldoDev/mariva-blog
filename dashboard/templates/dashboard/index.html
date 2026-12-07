@@ -81,4 +81,55 @@
     <div id="dashboard-post-results">
         {% include "dashboard/_post-results.html" %}
     </div>
+
+    <dialog class="dashboard-post-delete-dialog" id="dashboard-post-delete-dialog" aria-labelledby="dashboard-post-delete-title">
+        <form method="dialog" class="dashboard-post-delete-dialog-form">
+            <div class="dashboard-post-delete-dialog-header">
+                <span class="dashboard-post-delete-icon" aria-hidden="true">!</span>
+                <div>
+                    <p class="eyebrow">Confirmação necessária</p>
+                    <h2 id="dashboard-post-delete-title">Excluir post?</h2>
+                </div>
+            </div>
+
+            <p id="dashboard-post-delete-description"></p>
+
+            <div class="form-actions dashboard-post-delete-actions">
+                <button class="dashboard-secondary-button" value="cancel" type="submit">Cancelar</button>
+                <button class="dashboard-danger-button" id="confirm-dashboard-post-delete" type="button">Excluir post</button>
+            </div>
+        </form>
+    </dialog>
+
+    <form id="dashboard-post-delete-form" method="post">
+        {% csrf_token %}
+    </form>
+
+    <script>
+        const postDeleteDialog = document.getElementById("dashboard-post-delete-dialog");
+        const postDeleteDescription = document.getElementById("dashboard-post-delete-description");
+        const postDeleteForm = document.getElementById("dashboard-post-delete-form");
+
+        document.addEventListener("click", (event) => {
+            const button = event.target instanceof Element
+                ? event.target.closest("[data-delete-post-action]")
+                : null;
+            if (!button) return;
+
+            postDeleteForm.action = button.dataset.deletePostAction;
+            postDeleteDescription.textContent =
+                `O post "${button.dataset.postTitle}" será excluído permanentemente.`;
+            postDeleteDialog.showModal();
+        });
+
+        document.getElementById("confirm-dashboard-post-delete").addEventListener("click", () => {
+            postDeleteForm.requestSubmit();
+        });
+
+        postDeleteDialog.addEventListener("click", (event) => {
+            if (event.target === postDeleteDialog) {
+                postDeleteDialog.close();
+            }
+        });
+    </script>
 {% endblock %}
