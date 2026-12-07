@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Página não encontrada — Mariva Blog{% endblock %}
+{% block body_class %}error-page error-page-404{% endblock %}
+
+{% block content %}
+    <section class="error-state" aria-labelledby="error-title">
+        <div class="error-code" aria-hidden="true">404</div>
+        <div class="error-copy">
+            <p class="eyebrow">Página não encontrada</p>
+            <h1 id="error-title">Esse caminho não levou a lugar nenhum.</h1>
+            <p>O endereço pode estar incorreto, ou a página que você procura não está mais disponível.</p>
+            <a class="error-action" href="{% url 'blog:home' %}">Explorar o blog <span aria-hidden="true">→</span></a>
+        </div>
+    </section>
+{% endblock %}
