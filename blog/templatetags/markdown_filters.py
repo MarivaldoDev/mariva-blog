@@ -157,10 +157,22 @@ def render_markdown(text: str) -> str:
 
 @register.filter
 def markdown_excerpt(text: str) -> str:
+    plain_text = _markdown_plain_text(text)
+
+    return Truncator(plain_text).words(32, truncate="…")
+
+
+@register.filter
+def reading_time(text: str) -> int:
+    word_count = len(_markdown_plain_text(text).split())
+
+    return max(1, (word_count + 199) // 200)
+
+
+def _markdown_plain_text(text: str) -> str:
     rendered = markdown.markdown(
         text,
         extensions=["fenced_code", "tables", "extra"],
     )
-    plain_text = " ".join(strip_tags(rendered).split())
 
-    return Truncator(plain_text).words(32, truncate="…")
+    return " ".join(strip_tags(rendered).split())

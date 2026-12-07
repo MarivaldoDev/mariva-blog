@@ -11,21 +11,62 @@
 
 {% block content %}
     <header class="article-header">
-        <span class="eyebrow">{{ post.category }}</span>
-        <h1>{{ post.title }}</h1>
-        <div class="article-meta">Publicado em {{ post.created_at|date:"d \d\e F \d\e Y" }} · atualizado em {{ post.updated_at|date:"d M Y" }}</div>
-        {% if cover_url %}
-            <figure class="article-cover">
-                <img
-                    src="{{ cover_url }}"
-                    {% if cover_srcset %}srcset="{{ cover_srcset }}"{% endif %}
-                    sizes="(max-width: 760px) 100vw, 900px"
-                    alt="{{ post.title }}"
-                    fetchpriority="high"
-                >
-            </figure>
-        {% endif %}
+        <div class="article-heading">
+            <h1>{{ post.title }}</h1>
+            <div class="article-byline">
+                <div class="article-author">
+                    <a
+                        class="article-author-link"
+                        href="https://mariva.dev/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Marivaldo Pedro — portfólio"
+                    >
+                        <img
+                            class="article-author-avatar"
+                            src="{% static 'blog/images/author.webp' %}"
+                            alt=""
+                            width="42"
+                            height="42"
+                        >
+                    </a>
+                    <span>
+                        <a class="article-author-name" href="https://mariva.dev/" target="_blank" rel="noopener noreferrer">
+                            <strong>Marivaldo Pedro</strong>
+                        </a>
+                        <small>{{ post.created_at|date:"d M Y" }} · {{ post.content|reading_time }} min de leitura</small>
+                    </span>
+                </div>
+                <div class="article-share">
+                    <button
+                        class="article-share-button"
+                        type="button"
+                        data-share-preview-link="{{ request.scheme }}://{{ request.get_host }}{{ post.get_absolute_url }}"
+                    >
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <path d="M8.6 11.2l6.8-3.9m-6.8 5.5l6.8 3.9"/>
+                            <circle cx="6" cy="12" r="2.5"/>
+                            <circle cx="18" cy="6" r="2.5"/>
+                            <circle cx="18" cy="18" r="2.5"/>
+                        </svg>
+                        Compartilhar
+                    </button>
+                </div>
+            </div>
+        </div>
     </header>
+
+    {% if cover_url %}
+        <figure class="article-cover">
+            <img
+                src="{{ cover_url }}"
+                {% if cover_srcset %}srcset="{{ cover_srcset }}"{% endif %}
+                sizes="(max-width: 760px) 100vw, 900px"
+                alt="{{ post.title }}"
+                fetchpriority="high"
+            >
+        </figure>
+    {% endif %}
 
     <div class="article-layout">
         <dialog
@@ -58,9 +99,39 @@
         </aside>
     </div>
 
+    <dialog class="dashboard-share-dialog" id="dashboard-share-dialog" aria-labelledby="dashboard-share-title">
+        <form method="dialog" class="dashboard-share-dialog-form">
+            <div class="dashboard-share-dialog-header">
+                <span class="dashboard-share-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18">
+                        <path d="M8.6 11.2l6.8-3.9m-6.8 5.5l6.8 3.9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+                        <circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <circle cx="18" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                </span>
+                <div>
+                    <p class="eyebrow">Link do artigo</p>
+                    <h2 id="dashboard-share-title">Compartilhar artigo</h2>
+                </div>
+            </div>
+
+            <p class="dashboard-share-description">Copie e compartilhe o link deste artigo.</p>
+            <label class="dashboard-share-link-label" for="dashboard-share-link">Link de compartilhamento</label>
+            <input id="dashboard-share-link" class="dashboard-share-link-input" type="url" readonly>
+            <p class="dashboard-share-status" data-share-status role="status" aria-live="polite"></p>
+
+            <div class="form-actions dashboard-share-actions">
+                <button class="dashboard-secondary-button" value="close" type="submit">Fechar</button>
+                <button class="dashboard-primary-button" data-copy-share-link type="button">Copiar link</button>
+            </div>
+        </form>
+    </dialog>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
     <script src="{% static 'blog/dist/image-zoom.js' %}" type="module"></script>
-    <script src="{% static 'blog/dist/post-timeline.js' %}" type="module"></script>
-    <script src="{% static 'blog/dist/post-code-copy.js' %}" type="module"></script>
+    <script src="{% static 'blog/js/post-timeline.js' %}" type="module"></script>
+    <script src="{% static 'blog/js/post-code-copy.js' %}" type="module"></script>
+    <script src="{% static 'blog/js/post-actions.js' %}" defer></script>
 {% endblock %}

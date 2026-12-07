@@ -114,6 +114,10 @@ node_modules/
 !blog/static/blog/
 !blog/static/blog/dist/
 !blog/static/blog/dist/*
+!blog/static/blog/js/
+!blog/static/blog/js/*
+!blog/static/blog/images/
+!blog/static/blog/images/*
 CLAUDE.md
 plan.md
 blog_base.png
