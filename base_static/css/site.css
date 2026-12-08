@@ -208,7 +208,7 @@ a { color: inherit; text-decoration: none; }
 .home-post-grid { display: grid; gap: 22px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .home-post-card { background: #1d3049; border: 1px solid var(--line); border-radius: 11px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; transition: border-color .2s, transform .2s; }
 .home-post-card:hover { border-color: #47627f; transform: translateY(-3px); }
-.home-post-cover { aspect-ratio: 16 / 8; background: #203650; display: block; overflow: hidden; }
+.home-post-cover { aspect-ratio: 16 / 9; background: #203650; display: block; overflow: hidden; }
 .home-post-cover img { display: block; height: 100%; object-fit: cover; transition: transform .3s; width: 100%; }
 .home-post-card:hover .home-post-cover img { transform: scale(1.035); }
 .home-post-cover-placeholder { align-items: center; background: radial-gradient(ellipse at 75% 20%, #24516b 0, transparent 48%), linear-gradient(135deg, #1d3049, #182840); color: #75dafa; display: flex; font-size: 1rem; font-style: italic; font-weight: 700; height: 100%; justify-content: center; letter-spacing: .04em; }
