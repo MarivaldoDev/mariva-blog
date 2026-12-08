@@ -43,7 +43,9 @@ class Image(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self) -> str:
-        return self.purpose
+        return (
+            f"{self.post.title} - {self.purpose}" if self.post else f"Image {self.uuid}"
+        )
 
     COVER_VARIANT_WIDTHS = (480, 800, 1200)
 
