@@ -6,7 +6,12 @@ from ..models import Category, Post
 
 
 class TestBase(TestCase):
-    def make_image(self, image: str, purpose: str, post: Post) -> Image:
+    def make_image(
+        self,
+        image: str = "image.jpeg",
+        purpose: str = "cover",
+        post: Post | None = None,
+    ) -> Image:
         return Image.objects.create(image=image, purpose=purpose, post=post)
 
     def make_category(self, name: str = "Django", slug: str | None = None) -> Category:
