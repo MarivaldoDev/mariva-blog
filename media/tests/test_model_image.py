@@ -36,10 +36,10 @@ class ImageModelTest(TestBase):
         self.assertEqual(upload_path(self.image, filename), expected)
 
     def test_image_cover_variant_url_returns_url_when_variant_exists(self):
+        self.image.has_variants = True
         storage = self.image.image.storage
 
         with (
-            patch.object(storage, "exists", return_value=True),
             patch.object(storage, "url", return_value="/media/cover-800.webp"),
         ):
             result = self.image.cover_variant_url(800)
@@ -47,10 +47,10 @@ class ImageModelTest(TestBase):
         self.assertEqual(result, "/media/cover-800.webp")
 
     def test_image_content_variant_url_returns_url_when_variant_exists(self):
+        self.image.has_variants = True
         storage = self.image.image.storage
 
         with (
-            patch.object(storage, "exists", return_value=True),
             patch.object(storage, "url", return_value="/media/zoom.webp"),
         ):
             result = self.image.content_variant_url("zoom")
