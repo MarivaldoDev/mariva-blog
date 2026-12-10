@@ -41,6 +41,7 @@ class Image(models.Model):
     )
 
     created_at = models.DateTimeField(auto_now_add=True)
+    has_variants = models.BooleanField(default=False)
 
     def __str__(self) -> str:
         return (
@@ -50,17 +51,17 @@ class Image(models.Model):
     COVER_VARIANT_WIDTHS = (480, 800, 1200)
 
     def cover_variant_url(self, width: int) -> str | None:
-        if not self.image or width not in self.COVER_VARIANT_WIDTHS:
+        if (
+            not self.image
+            or not self.has_variants
+            or width not in self.COVER_VARIANT_WIDTHS
+        ):
             return None
 
         image_path = PurePosixPath(self.image.name)
         name = str(image_path.parent / "variants" / f"cover-{width}.webp")
-        storage = self.image.storage
 
-        if not storage.exists(name):
-            return None
-
-        return storage.url(name)
+        return self.image.storage.url(name)
 
     @property
     def cover_small_url(self) -> str | None:
@@ -82,6 +83,7 @@ class Image(models.Model):
     def content_variant_url(self, kind: str) -> str | None:
         if (
             not self.image
+            or not self.has_variants
             or self.purpose != self.Purpose.CONTENT
             or kind not in {"processed", "zoom"}
         ):
@@ -89,9 +91,5 @@ class Image(models.Model):
 
         image_path = PurePosixPath(self.image.name)
         name = str(image_path.parent / "variants" / f"{kind}.webp")
-        storage = self.image.storage
 
-        if not storage.exists(name):
-            return None
-
-        return storage.url(name)
+        return self.image.storage.url(name)
