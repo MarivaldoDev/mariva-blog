@@ -30,7 +30,10 @@ class PostDetailViewTest(TestBase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'class="article-page"')
         self.assertContains(response, 'id="post-content"')
-        self.assertContains(response, "<h2>Primeira seção</h2>")
+        self.assertContains(
+            response,
+            '<h2 id="primeira-secao">Primeira seção</h2>',
+        )
         self.assertContains(response, "data-timeline-list")
         self.assertContains(response, "blog/js/post-timeline.js")
         self.assertContains(response, "<strong>Marivaldo Pedro</strong>")

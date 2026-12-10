@@ -162,13 +162,6 @@ def markdown_excerpt(text: str) -> str:
     return Truncator(plain_text).words(32, truncate="…")
 
 
-@register.filter
-def reading_time(text: str) -> int:
-    word_count = len(_markdown_plain_text(text).split())
-
-    return max(1, (word_count + 199) // 200)
-
-
 def _markdown_plain_text(text: str) -> str:
     rendered = markdown.markdown(
         text,
