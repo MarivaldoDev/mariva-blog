@@ -34,7 +34,7 @@
                         <a class="article-author-name" href="https://mariva.dev/" target="_blank" rel="noopener noreferrer">
                             <strong>Marivaldo Pedro</strong>
                         </a>
-                        <small>{{ post.created_at|date:"d M Y" }} · {{ post.content|reading_time }} min de leitura</small>
+                        <small>{{ post.created_at|date:"d M Y" }} · {{ post.reading_time }} min de leitura</small>
                     </span>
                 </div>
                 <div class="article-share">
@@ -85,7 +85,7 @@
             <img data-image-zoom-target alt="">
         </dialog>
         <article class="post-content" id="post-content">
-            {{ post.content|render_markdown }}
+            {{ post.content_html|safe }}
         </article>
         <aside class="article-aside">
             <div class="article-timeline">

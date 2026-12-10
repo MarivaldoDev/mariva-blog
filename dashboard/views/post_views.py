@@ -161,6 +161,8 @@ def upload_cover(request, slug):
         name = directory / f"cover-{width}.webp"
         storage.save(str(name), variant)
 
+    MyImage.objects.filter(pk=cover.pk).update(has_variants=True)
+
     post.cover = cover
     post.save(update_fields=["cover"])
 
@@ -220,6 +222,8 @@ def upload_content_image(request, post_id: int):
             variant,
         )
         variant_urls[name] = storage.url(saved_name)
+
+    MyImage.objects.filter(pk=content_image.pk).update(has_variants=True)
 
     return JsonResponse(
         {
