@@ -32,7 +32,10 @@
                 <div class="home-post-card-content">
                     <div class="home-post-meta">
                         <span>{{ post.category.name }}</span>
-                        <time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:"d M Y" }}</time>
+                        <span class="home-post-meta-details">
+                            <time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:"d M Y" }}</time>
+                            <span class="home-post-reading-time">{{ post.reading_time }} min de leitura</span>
+                        </span>
                     </div>
                     <h3>
                         <a href="{% url 'blog:post_detail' post.category.slug post.slug %}">

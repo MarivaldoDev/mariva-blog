@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,MONO@-15..0,300..900,0..1,0..1&display=swap" rel="stylesheet">
     <link rel="shortcut icon" href="{% static 'blog/images/icone.ico' %}" type="image/x-icon">
     <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
     {% block extra_head %}{% endblock %}
 </head>
@@ -21,11 +22,42 @@
                 <span class="brand-mark">M</span>
                 <span><strong>mariva blog</strong><small>tecnologia em português</small></span>
             </a>
-            <nav class="site-nav" aria-label="Navegação principal">
+            <button
+                class="mobile-menu-toggle"
+                type="button"
+                data-mobile-menu-toggle
+                aria-controls="site-nav"
+                aria-expanded="false"
+                aria-label="Abrir menu"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
                 {% if request.user.is_staff %}
                     <a href="{% url 'dashboard:index' %}">Dashboard</a>
                 {% endif %}
-                <a href="{% url 'blog:home' %}#sobre">Sobre</a>
+                <a
+                    class="site-social-link"
+                    href="https://www.linkedin.com/in/marivaldo-pedro/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn de Marivaldo Pedro"
+                    title="LinkedIn"
+                >
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                </a>
+                <a
+                    class="site-social-link"
+                    href="https://github.com/MarivaldoDev"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub de Marivaldo Pedro"
+                    title="GitHub"
+                >
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                </a>
             </nav>
         </header>
 
@@ -39,5 +71,6 @@
             <span class="footer-copy">© {% now "Y" %} Mariva Blog</span>
         </footer>
     </div>
+    <script src="{% static 'blog/js/mobile-nav.js' %}" defer></script>
 </body>
 </html>
