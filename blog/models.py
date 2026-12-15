@@ -7,6 +7,8 @@ from django.core.signing import TimestampSigner
 from django.db import models
 from django.urls import reverse
 
+from blog.templatetags.markdown_filters import ImageShortcodeExtension
+
 
 class Category(models.Model):
     name = models.CharField(max_length=100)
@@ -71,12 +73,12 @@ class Post(models.Model):
         return f"{self.get_absolute_url()}?preview={token}"
 
     def _compile_markdown(self) -> tuple[str, int]:
-        # Use as mesmas extensões que você já usa no seu filtro render_markdown
         html = markdown.markdown(
             self.content,
-            extensions=["fenced_code", "tables", "toc"],
+            extensions=["fenced_code", "tables", "toc", ImageShortcodeExtension()],
         )
-        # Cálculo rápido do tempo de leitura (média de 200 palavras/min)
+
         words = len(re.findall(r"\w+", self.content))
         minutes = max(1, math.ceil(words / 200))
+
         return html, minutes

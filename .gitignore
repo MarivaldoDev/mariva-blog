@@ -71,8 +71,6 @@ target/
 # Jupyter Notebook
 .ipynb_checkpoints
 
-# pyenv
-.python-version
 
 # celery beat schedule file
 celerybeat-schedule
@@ -121,6 +119,8 @@ node_modules/
 CLAUDE.md
 plan.md
 blog_base.png
+locustfile.py
+*.txt
 # Ignore Django Migrations in Development if you are working on team
 
 # Only for Development only

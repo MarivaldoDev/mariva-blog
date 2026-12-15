@@ -14,7 +14,6 @@ from pathlib import Path
 
 from decouple import config
 
-from config.logging import LOGGING  # noqa: F401
 from config.settings.file_storage import STORAGES  # noqa: F401
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -27,17 +26,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = config("SECRET_KEY")
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config("DEBUG", cast=bool, default=True)
-ALLOWED_HOSTS = [
-    "127.0.0.1",
-    "49d3-2804-3670-e036-d901-9c5a-5f6f-e731-7b07.ngrok-free.app",
-]
-
-CSRF_TRUSTED_ORIGINS = [
-    "https://c5ed-2804-3670-e036-d901-9c5a-5f6f-e731-7b07.ngrok-free.app/"
-]
-
 
 # Application definition
 
@@ -48,15 +36,14 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "debug_toolbar",
     "blog",
     "dashboard",
     "media",
 ]
 
 MIDDLEWARE = [
-    "debug_toolbar.middleware.DebugToolbarMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -95,9 +82,7 @@ DATABASES = {
         "USER": config("POSTGRES_USER"),
         "PASSWORD": config("POSTGRES_PASSWORD"),
         "HOST": config("POSTGRES_HOST", default="localhost"),
-        "PORT": config("POSTGRES_PORT", default="5432"),
-        "CONN_MAX_AGE": 60,
-        "CONN_HEALTH_CHECKS": True,
+        "PORT": config("POSTGRES_PORT", default="6543"),
     }
 }
 
@@ -138,16 +123,3 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATICFILES_DIRS = (BASE_DIR / "base_static",)
 STATIC_ROOT = BASE_DIR / "staticfiles"
-
-
-# Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
-
-MAILERS = {
-    "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
-    },
-}
-
-
-INTERNAL_IPS = ["127.0.0.1"]

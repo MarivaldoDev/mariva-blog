@@ -189,7 +189,6 @@ function setupImageUpload(editor) {
     let savedSelection = null;
 
     uploadButton.addEventListener("click", () => {
-        // Guarda a posição do cursor antes de abrir o seletor.
         savedSelection = editor.state.selection.main;
         fileInput.click();
     });
@@ -223,7 +222,6 @@ function setupImageUpload(editor) {
                 throw new Error("Token CSRF não encontrado.");
             }
 
-            // Impede alterações no documento durante o upload.
             editor.contentDOM.setAttribute("contenteditable", "false");
 
             const formData = new FormData();
@@ -249,7 +247,6 @@ function setupImageUpload(editor) {
                 throw new Error("O servidor não retornou a URL da imagem.");
             }
 
-            // Insere a sintaxe Markdown na posição salva.
             const markdown = `![Imagem](image:${data.uuid})`;
             const from = savedSelection?.from ?? editor.state.selection.main.from;
             const to = savedSelection?.to ?? editor.state.selection.main.to;
@@ -278,7 +275,6 @@ function setupImageUpload(editor) {
             );
 
         } finally {
-            // Restaura a edição do CodeMirror.
             if (previousEditable === null) {
                 editor.contentDOM.removeAttribute("contenteditable");
             } else {
