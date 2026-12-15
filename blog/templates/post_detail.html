@@ -6,6 +6,7 @@
 
 {% block extra_head %}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
 {% endblock %}
 
 {% block content %}
@@ -66,6 +67,15 @@
             >
         </figure>
     {% endif %}
+
+    <div class="article-scroll-cue" data-article-scroll-cue>
+        <button class="article-scroll-cue-button" type="button" data-scroll-to-content>
+            <span>Continue lendo</span>
+            <svg class="article-scroll-cue-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+            </svg>
+        </button>
+    </div>
 
     <div class="article-layout">
         <dialog
@@ -133,4 +143,5 @@
     <script src="{% static 'blog/js/post-timeline.js' %}" type="module"></script>
     <script src="{% static 'blog/js/post-code-copy.js' %}" type="module"></script>
     <script src="{% static 'blog/js/post-actions.js' %}" defer></script>
+    <script src="{% static 'blog/js/post-scroll-cue.js' %}" defer></script>
 {% endblock %}
