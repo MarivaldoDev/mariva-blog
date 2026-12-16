@@ -4,6 +4,16 @@
 {% block title %}{{ post.title }} — Mariva Blog{% endblock %}
 {% block body_class %}article-page{% endblock %}
 
+{% block mobile_menu_extra %}
+    <div class="mobile-menu-timeline">
+        <p class="timeline-title">Neste artigo</p>
+        <nav aria-label="Seções deste artigo no menu">
+            <ol class="timeline-list" data-timeline-list></ol>
+        </nav>
+        <p class="timeline-empty" data-timeline-empty hidden>Este artigo ainda não tem seções.</p>
+    </div>
+{% endblock %}
+
 {% block extra_head %}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/github-dark.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>

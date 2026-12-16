@@ -1,10 +1,11 @@
 const content = document.querySelector("#post-content");
-const list = document.querySelector("[data-timeline-list]");
-const emptyMessage = document.querySelector("[data-timeline-empty]");
+const lists = [...document.querySelectorAll("[data-timeline-list]")];
+const emptyMessages = [...document.querySelectorAll("[data-timeline-empty]")];
 
-if (content && list && emptyMessage) {
+if (content && lists.length && emptyMessages.length) {
     const headings = [...content.querySelectorAll("h2, h3")];
     const slugCounts = new Map();
+    const linksById = new Map();
 
     for (const heading of headings) {
         const baseId = heading.textContent
@@ -18,30 +19,38 @@ if (content && list && emptyMessage) {
         slugCounts.set(baseId, count + 1);
         heading.id = count === 0 ? baseId : `${baseId}-${count + 1}`;
 
-        const item = document.createElement("li");
-        item.dataset.level = heading.tagName === "H3" ? "3" : "2";
-        const link = document.createElement("a");
-        link.href = `#${heading.id}`;
-        link.textContent = heading.textContent.trim();
-        item.append(link);
-        list.append(item);
+        const links = [];
+        for (const list of lists) {
+            const item = document.createElement("li");
+            item.dataset.level = heading.tagName === "H3" ? "3" : "2";
+            const link = document.createElement("a");
+            link.href = `#${heading.id}`;
+            link.textContent = heading.textContent.trim();
+            item.append(link);
+            list.append(item);
+            links.push(link);
+        }
+        linksById.set(heading.id, links);
     }
 
-    emptyMessage.hidden = headings.length > 0;
+    for (const emptyMessage of emptyMessages) {
+        emptyMessage.hidden = headings.length > 0;
+    }
 
     if ("IntersectionObserver" in window && headings.length > 0) {
-        const links = new Map(
-            [...list.querySelectorAll("a")].map((link) => [link.hash.slice(1), link]),
-        );
         const observer = new IntersectionObserver(
             (entries) => {
                 for (const entry of entries) {
                     if (!entry.isIntersecting) continue;
 
-                    for (const link of links.values()) {
-                        link.removeAttribute("aria-current");
+                    for (const links of linksById.values()) {
+                        for (const link of links) {
+                            link.removeAttribute("aria-current");
+                        }
                     }
-                    links.get(entry.target.id)?.setAttribute("aria-current", "location");
+                    for (const link of linksById.get(entry.target.id) ?? []) {
+                        link.setAttribute("aria-current", "location");
+                    }
                 }
             },
             { rootMargin: "0px 0px -75% 0px" },
