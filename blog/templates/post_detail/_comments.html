@@ -1,3 +1,5 @@
+{% load static %}
+
 <section class="comments-section" aria-label="Comentários do artigo">
     <h2 class="comments-title">Comentários</h2>
 
@@ -12,7 +14,7 @@
         data-reactions-enabled="1"
         data-emit-metadata="0"
         data-input-position="top"
-        data-theme="transparent_dark"
+        data-theme="{% static 'css/giscus-theme.css' %}"
         data-lang="pt"
         data-loading="lazy"
         crossorigin="anonymous"
