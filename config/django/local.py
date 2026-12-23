@@ -8,13 +8,13 @@ DEBUG = config("DEBUG", cast=bool, default=True)
 
 ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
 
-INSTALLED_APPS += [  # noqa: F405
-    "debug_toolbar",
-]
+# INSTALLED_APPS += [
+#     "debug_toolbar",
+# ]
 
-MIDDLEWARE += [  # noqa: F405
-    "debug_toolbar.middleware.DebugToolbarMiddleware",
-]
+# MIDDLEWARE += [
+#     "debug_toolbar.middleware.DebugToolbarMiddleware",
+# ]
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration

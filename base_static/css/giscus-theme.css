@@ -1,0 +1,61 @@
+
+/*
+ * Mariva Blog — Giscus Theme
+ * Baseado na identidade visual do site.
+ */
+
+main {
+    /* Identidade */
+    --primary-default: 8, 184, 237;
+    --bg-default: 23, 38, 61;
+
+    /* Tipografia */
+    --color-fg-default: #d3deec;
+    --color-fg-muted: #9eafc5;
+    --color-fg-subtle: #8194ad;
+
+    /* Superfícies */
+    --color-canvas-default: #17263d;
+    --color-canvas-overlay: #203650;
+    --color-canvas-inset: #101f35;
+    --color-canvas-subtle: #203650;
+
+    /* Bordas */
+    --color-border-default: #2b3d56;
+    --color-border-muted: #304963;
+    --color-neutral-muted: #304963;
+
+    /* Destaques */
+    --color-accent-fg: #08b8ed;
+    --color-accent-emphasis: #08b8ed;
+    --color-accent-muted: rgb(8 184 237 / 35%);
+    --color-accent-subtle: rgb(8 184 237 / 10%);
+
+    /* Botões */
+    --color-btn-text: #d3deec;
+    --color-btn-bg: #203650;
+    --color-btn-border: #304963;
+    --color-btn-hover-bg: #294866;
+    --color-btn-hover-border: #08b8ed;
+
+    /* Botões principais */
+    --color-btn-primary-text: #102139;
+    --color-btn-primary-bg: #08b8ed;
+    --color-btn-primary-border: #08b8ed;
+    --color-btn-primary-hover-bg: #36c9f5;
+    --color-btn-primary-hover-border: #36c9f5;
+
+    /* Controles */
+    --color-segmented-control-bg: #101f35;
+    --color-segmented-control-button-bg: #203650;
+    --color-segmented-control-button-selected-border: #08b8ed;
+
+    /* Reações */
+    --color-social-reaction-bg-hover: #203650;
+    --color-social-reaction-bg-reacted-hover: rgb(8 184 237 / 15%);
+
+    /* Estados */
+    --color-success-fg: #3fb950;
+    --color-danger-fg: #ff7b88;
+    --color-attention-fg: #d29922;
+}
